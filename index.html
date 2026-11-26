@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaxCalc | Salário líquido 2026</title>
+  <meta name="description" content="Calcule o salário líquido com as tabelas de 2026: INSS progressivo, IRRF com a nova isenção até R$ 5 mil, dependentes e outros descontos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <h1 class="marca">Tax<span>Calc</span></h1>
+      <p>Salário líquido com as tabelas de <b>2026</b> — INSS e Imposto de Renda</p>
+    </header>
+
+    <div class="grade">
+      <form class="form" id="form" autocomplete="off">
+        <label>Salário bruto<span class="campo"><i>R$</i><input id="bruto" inputmode="decimal" value="5.900,00"></span></label>
+        <label>Dependentes para o IR<span class="contador"><button type="button" id="dep-menos" aria-label="Menos">−</button><output id="dep">0</output><button type="button" id="dep-mais" aria-label="Mais">+</button></span></label>
+        <label>Pensão alimentícia <small>(deduz do IR)</small><span class="campo"><i>R$</i><input id="pensao" inputmode="decimal" placeholder="0,00"></span></label>
+        <label>Outros descontos <small>(plano de saúde, refeição…)</small><span class="campo"><i>R$</i><input id="outros" inputmode="decimal" placeholder="0,00"></span></label>
+        <label class="chk"><input type="checkbox" id="vt"> Vale-transporte (desconto de até 6%)</label>
+        <div class="presets"><span>Exemplos:</span>
+          <button type="button" data-v="1621">Salário mínimo</button><button type="button" data-v="3500">3.500</button><button type="button" data-v="5000">5.000</button><button type="button" data-v="7000">7.000</button><button type="button" data-v="12000">12.000</button>
+        </div>
+      </form>
+
+      <section class="res" aria-live="polite">
+        <div class="liquido">
+          <small>Salário líquido</small><b id="r-liq">—</b>
+          <span id="r-pct"></span>
+        </div>
+        <div class="barra" id="barra" aria-hidden="true"></div>
+        <ul class="leg" id="leg"></ul>
+        <div class="reforma" id="reforma"></div>
+        <dl class="linhas" id="linhas"></dl>
+      </section>
+    </div>
+
+    <section class="detalhes">
+      <details open><summary>INSS faixa a faixa</summary><table id="t-inss"></table></details>
+      <details><summary>Como o Imposto de Renda foi calculado</summary><div id="t-irrf"></div></details>
+      <details><summary>Tabelas usadas (2026)</summary>
+        <div class="tabelas">
+          <table><caption>INSS — empregado (Portaria Interministerial MPS/MF nº 13/2026)</caption><tr><th>Salário de contribuição</th><th>Alíquota</th></tr><tbody id="tab-inss"></tbody></table>
+          <table><caption>IRRF — tabela mensal</caption><tr><th>Base de cálculo</th><th>Alíquota</th><th>Deduzir</th></tr><tbody id="tab-ir"></tbody></table>
+          <table><caption>Redução do IR mensal (Lei 15.270/2025)</caption><tr><th>Rendimento tributável</th><th>Redução</th></tr>
+            <tr><td>Até R$ 5.000,00</td><td>Zera o imposto (até R$ 312,89)</td></tr>
+            <tr><td>R$ 5.000,01 a R$ 7.350,00</td><td>R$ 978,62 − 0,133145 × rendimento</td></tr>
+            <tr><td>Acima de R$ 7.350,00</td><td>Sem redução</td></tr></table>
+        </div>
+      </details>
+    </section>
+    <p class="aviso">Simulação para empregados CLT com uma fonte de renda. Não considera 13º, férias, horas extras ou adicionais. Confira sempre o seu holerite.</p>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
